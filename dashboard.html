@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/icons/favicon.png" type="image/x-icon">
+    <title>Dentist Clinic - Dashboard</title>
+</head>
+
+<body class="dashboard-body">
+    <!--Nav Start-->
+    <header class="bg-white py-2 shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dashboard">
+            <div class="container align-items-center">
+                <a class="navbar-brand" href="index.html">
+                    <img
+                    src="assets/icons/dental-site-logo.png"
+                    alt="navbar-logo"
+                    style="width: 160px"
+                    />
+                </a>
+                <a class="btn btn-book" href="index.html" onclick="logoutFromDashboard()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+            </div>
+        </nav>
+    </header>
+    <!--Nav End-->
+
+    <!--Dashboard Body Start-->
+    <div class="container-fluid main-container">
+        <div class="dashboard-header p-4 my-4 shadow-sm">
+            <h1><i class="bi bi-speedometer2 me-2"></i>Dental Clinic Dashboard</h1>
+            <p>Manage your patient bookings and appointments</p>
+        </div>
+        <div class="row mb-4 w-100 mx-auto">
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card-dashboard-stats shadow-sm bg-white">
+                    <h2><i class="bi bi-calendar-check stat-icon"></i></h2>
+                    <h2 id="total-number-booking">24</h2>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card-dashboard-stats shadow-sm bg-white">
+                    <h2><i class="bi bi-check-circle stat-icon"></i></h2>
+                    <h2 id="total-number-confirmed">24</h2>
+                    <p>Confirmed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card-dashboard-stats shadow-sm bg-white">
+                    <h2><i class="bi bi-clock stat-icon"></i></h2>
+                    <h2 id="total-number-pending">24</h2>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card-dashboard-stats shadow-sm bg-white">
+                    <h2><i class="bi bi-x-circle"></i></h2>
+                    <h2 id="total-number-rejected">24</h2>
+                    <p>Rejected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table For Request Booking Start-->
+        <div class="table-container mx-2 my-3 bg-white shadow-sm p-4 rounded">
+            <div class="table-header">
+                <h3>
+                    <i class="bi bi-table"></i>
+                    Booking Management
+                </h3>
+            </div>
+            <div class="table-responsive rounded">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">
+                                <i class="bi bi-person me-1"></i>
+                                Full Name
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-telephone me-1"></i>
+                                Phone
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-calendar me-1"></i>
+                                Date
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-clock me-1"></i>
+                                Time
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-chat-text me-1"></i>
+                                Message
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-flag me-1"></i>
+                                Status
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-gear me-1"></i>
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendded-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Table For Request Booking End-->
+
+        <!-- Table For Accepted Booking Start-->
+        <div class="table-container mx-2 my-3 bg-white shadow-sm p-4 rounded">
+            <div class="table-header">
+                <h3>
+                    <i class="bi bi-check-circle stat-icon"></i>
+                    Accepted Customers
+                </h3>
+            </div>
+            <div class="table-responsive rounded">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">
+                                <i class="bi bi-person me-1"></i>
+                                Full Name
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-telephone me-1"></i>
+                                Phone
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-calendar me-1"></i>
+                                Date
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-clock me-1"></i>
+                                Time
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-chat-text me-1"></i>
+                                Message
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-flag me-1"></i>
+                                Status
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="accepted-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Table For Accepted Booking End-->
+
+        <!-- Table For Rejected Booking Start-->
+        <div class="table-container mx-2 my-3 bg-white shadow-sm p-4 rounded">
+            <div class="table-header">
+                <h3>
+                    <i class="bi bi-x-circle"></i>
+                    Rejected Customers
+                </h3>
+            </div>
+            <div class="table-responsive rounded">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">
+                                <i class="bi bi-person me-1"></i>
+                                Full Name
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-telephone me-1"></i>
+                                Phone
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-calendar me-1"></i>
+                                Date
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-clock me-1"></i>
+                                Time
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-chat-text me-1"></i>
+                                Message
+                            </th>
+                            <th scope="col">
+                                <i class="bi bi-flag me-1"></i>
+                                Status
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="rejected-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Table For Rejected Booking End-->
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        adminState = JSON.parse(localStorage.getItem('isAdmin'));
+        console.log(adminState)
+        //Condition if the user is not an admin (Don't Show Any Content)
+        if(!adminState){
+            let dashBody = document.querySelector('.dashboard-body');
+            dashBody.innerHTML=` 
+                <div class="auth-container" id="auth-container">
+                    <div class="auth-content">
+                        <div class="auth-message">
+                            <i class="bi bi-shield-exclamation auth-icon"></i>
+                            <h1 class="auth-title">No Content Available</h1>
+                            <p class="auth-subtitle">Access to this dashboard is restricted</p>
+                            <p class="auth-description">
+                                You need proper administrative privileges to view this content. 
+                                Please contact your system administrator if you believe this is an error.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        //Condition if the user is an admin call Function prepareToDisplayRequest to Display all requests
+        else{
+            prepareToDisplayRequest();
+        }
+    </script>
+
+    <script src="js/all.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

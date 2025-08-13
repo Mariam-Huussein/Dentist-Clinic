@@ -224,7 +224,6 @@
     <script src="js/main.js"></script>
     <script>
         adminState = JSON.parse(localStorage.getItem('isAdmin'));
-        console.log(adminState)
         //Condition if the user is not an admin (Don't Show Any Content)
         if(!adminState){
             let dashBody = document.querySelector('.dashboard-body');

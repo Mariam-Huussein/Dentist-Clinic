@@ -1,3 +1,87 @@
+//Set Type of Sercvices
+function setSelectType(value){
+    value = parseInt(value);
+    switch (value) {
+        case 1:
+        case 2:
+        case 3:
+            document.getElementById('label-serv').textContent = "Treatment Services";
+            break;
+        case 4:
+        case 5:
+            document.getElementById('label-serv').textContent = "Cosmetic Services";
+            break;
+        case 6:
+            document.getElementById('label-serv').textContent = "Diagnostic Services";
+            break;
+        default:
+            document.getElementById('label-serv').textContent = "Select Services";
+    }
+}
+
+// For Choosing the Srevice from procedure Cards
+document.querySelectorAll('.procedure-card').forEach(card => {
+    card.addEventListener('click', function() {
+        const value = this.getAttribute('data-value');
+        setSelectType(value); 
+        document.getElementById('select-serv').value = value;
+        document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+//Function to Book Appointment
+function bookAppointment(event) {
+    event.preventDefault();
+    let userFirstName = document.querySelector('#first-name');
+    let userLastName = document.querySelector('#last-name');
+    let userFullName = `${userFirstName.value.trim()} ${userLastName.value.trim()}`.trim();
+    let userPhone = document.querySelector('#phone');
+    let userEmail = document.querySelector('#email');
+    let userDate = document.querySelector('#date');
+    let userTime = document.querySelector('#time');
+    let userService = document.querySelector('#select-serv');
+    
+    let requestsArray = getUsersFromLocalStorage();
+
+    const request ={
+        "id": Date.now(),
+        "fullName": userFullName,
+        "phone": userPhone.value,
+        "email": userEmail.value,
+        "date": userDate.value,
+        "time": userTime.value,
+        "service": servicesName(userService.value),
+        "state": 2 
+    }
+
+    requestsArray.push(request);
+    localStorage.setItem("requests",JSON.stringify(requestsArray));
+    alert("Success");
+    document.querySelector('form').reset();
+    setSelectType(0);
+}
+
+
+function servicesName(servNumber) {
+    value = parseInt(servNumber);
+    switch (value) {
+        case 1:
+            return "Dental Implants";
+        case 2:
+            return "Braces & Implants";
+        case 3:
+            return "Root Canals";
+        case 4:
+            return "Cosmetic Dentistry";
+        case 5:
+            return "Teeth Whitening";
+        case 6:
+            return "Dental X-Rays";
+        default:
+            return "Undefinded";
+    }
+}
+
 //Function to check login data
 function adminLogin() {
     const email = document.getElementById("email").value;
@@ -19,37 +103,6 @@ function adminLogin() {
 //function to returns users from local Storage 
 function getUsersFromLocalStorage() {
     return JSON.parse(localStorage.getItem("requests")) || [];
-}
-
-//Function to Book Appointment
-function bookAppointment(event) {
-    event.preventDefault();
-    let userFirstName = document.querySelector('#first-name');
-    let userLastName = document.querySelector('#last-name');
-    let userFullName = `${userFirstName.value.trim()} ${userLastName.value.trim()}`.trim();
-    let userPhone = document.querySelector('#phone');
-    let userEmail = document.querySelector('#email');
-    let userDate = document.querySelector('#date');
-    let userTime = document.querySelector('#time');
-    let userMessage = document.querySelector('#message');
-    
-    let requestsArray = getUsersFromLocalStorage();
-
-    const request ={
-        "id": Date.now(),
-        "fullName": userFullName,
-        "phone": userPhone.value,
-        "email": userEmail.value,
-        "date": userDate.value,
-        "time": userTime.value,
-        "message": userMessage.value,
-        "state": 2 
-    }
-
-    requestsArray.push(request);
-    localStorage.setItem("requests",JSON.stringify(requestsArray));
-    alert("Success");
-    document.querySelector('form').reset();
 }
 
 //Funtction to Return Filtered Arrays pendded, accepted, and rejected
@@ -126,9 +179,7 @@ function displayPenddingData(requestArrayPendding) {
                             <td>${element.phone}</td>
                             <td>${element.date}</td>
                             <td>${element.time}</td>
-                            <td class="message-cell" title="${element.message}">
-                                ${element.message}
-                            </td>
+                            <td>${element.service}</td>
                             <td>
                                 <span class="status-badge status-pending">Pending</span>
                             </td>
@@ -167,9 +218,7 @@ function displayAcceptedData(requestArrayAccepted) {
                             <td>${element.phone}</td>
                             <td>${element.date}</td>
                             <td>${element.time}</td>
-                            <td class="message-cell"  title="${element.message}">
-                                ${element.message}
-                            </td>
+                            <td>${element.service}</td>
                             <td>
                                 <span class="status-badge status-confirmed">Confirmed</span>
                             </td>
@@ -196,9 +245,7 @@ function displayRejectedData(requestArrayRejected) {
                             <td>${element.phone}</td>
                             <td>${element.date}</td>
                             <td>${element.time}</td>
-                            <td class="message-cell" title="${element.message}">
-                                ${element.message}
-                            </td>
+                            <td>${element.service}</td>
                             <td>
                                 <span class="status-badge status-rejected">Rejected</span>
                             </td>

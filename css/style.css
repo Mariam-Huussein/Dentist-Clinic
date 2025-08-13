@@ -473,9 +473,10 @@ header .navbar .nav-link.active {
     width: 90%;
     margin: auto;
     text-align: center;
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.05);
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.05);
     box-sizing: border-box;
     transition: all 0.3s ease;
+    cursor: pointer;
 }
 
 .procedure-card:hover{

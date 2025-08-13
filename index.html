@@ -82,8 +82,22 @@
                                     <input type="date" class="form-control" id="date" required/>
                                     <input type="time" class="form-control" id="time" required/>
                                 </div>
-                                <div class="mb-3">
-                                    <textarea class="form-control" rows="4" placeholder="Message" id="message" style="resize: none;"></textarea>
+                                <div class="form-floating mb-3">
+                                    <select class="form-select form-control" name="service" id="select-serv" required onclick="setSelectType(this.value)">
+                                        <option value="0" style="display: none;"></option>
+                                        <optgroup label="Treatment Services">
+                                            <option value="1">Dental Implants</option>
+                                            <option value="2">Braces & Implants</option>
+                                            <option value="3">Root Canals</option>
+                                        </optgroup>
+                                        <optgroup label="Cosmetic Services">
+                                            <option value="4">Cosmetic Dentistry</option>
+                                            <option value="5">Teeth Whitening</option>
+                                        <optgroup label="Diagnostic Services">
+                                            <option value="6">Dental X-Rays</option>
+                                        </optgroup>
+                                    </select>
+                                    <label for ="select-serv" id="label-serv">Select Services</label>
                                 </div>
                                 <button type="submit" class="btn btn-book w-100">Book Now</button>
                             </form>
@@ -147,49 +161,49 @@
             </div>
             <div class="procedures-container">
                 <div class="main-txt text-center my-sm-5">
-                    <h2 class="fs-1 pb-4">Our Procedures</h2>
+                    <h2>Our Procedures</h2>
                     <p class="section-description">
                         Urna habitasse imperdiet! Aut, deleniti nisl, varius? Nunc,iure iure nunc sit mi ducimus atque nostrum iure ducimus quae dolore. Massa sapien at do ipsum nostra adipisicing
                     </p>
                 </div>
-                <div class="row justify-content-center">
+                <div class="row justify-content-center row-gap-2">
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="1">
                             <img src="assets/icons/icon01-free-img.png">
                             <h3><strong>Dental Implants</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="4">
                             <img src="assets/icons/icon02-free-img.png">
                             <h3><strong>Cosmetic Dentistry</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="3">
                             <img src="assets/icons/icon03-free-img.png">
                             <h3><strong>Root Canals</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="5">
                             <img src="assets/icons/icon04-free-img.png">
                             <h3><strong>Teeth Whitening</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="6">
                             <img src="assets/icons/icon05-free-img.png">
                             <h3><strong>Dental X-Rays</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 mb-3">
-                        <div class="procedure-card">
+                        <div class="procedure-card" data-value="2">
                             <img src="assets/icons/icon06-free-img.png">
                             <h3><strong>Braces & Implants</strong></h3>
                             <p>Lorem ipsum dolor sit amet,consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper.</p>
@@ -205,7 +219,7 @@
     <section class="reviews" id="reviews">
         <div class="container">
             <div class="main-txt">
-                <h2 class="fs-1">Happy Stories</h2>
+                <h2>Happy Stories</h2>
                 <div class="separator">
                     <span></span>
                 </div>
